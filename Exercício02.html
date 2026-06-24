@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convidados Festa</title>
+    <script>
+        window.onload = inicio;
+
+        let lista = new Set();
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', adicionar);
+        }
+
+        function adicionar() {
+            let txtNome = document.getElementById('nome').value;
+            let txtSexo = document.getElementById('sexo').value;
+            let txtEmail = document.getElementById('email').value;
+
+            let convidado = {
+                nome: txtNome,
+                sexo: txtSexo,
+                email: txtEmail
+            };
+
+            lista.add(convidado);
+
+            let tabela = document.getElementById('resultado');
+            tabela.innerHTML = "";
+
+            for (let c of lista) {
+                tabela.innerHTML += "<tr><td>" + c.nome + "</td><td>" + c.sexo + "</td><td>" + c.email + "</td></tr>";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Cadastro de Convidados</h2>
+    Nome: <input type="text" id="nome"><br><br>
+    Sexo: <input type="text" id="sexo"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    <button id="botao">Cadastrar</button>
+
+    <h2>Lista de Convidados</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="resultado"></tbody>
+    </table>
+</body>
+
+</html>
